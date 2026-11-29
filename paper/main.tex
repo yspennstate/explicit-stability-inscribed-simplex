@@ -1,0 +1,574 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Id}{\mathrm{Id}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\raggedbottom
+
+\title[Stability for inscribed simplices]{Explicit stability for the faces of a simplex inscribed in a sphere}
+\author{Yitzchak Shmalo}
+\date{29 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{52A40, 52B11, 60D05}
+\keywords{regular simplex, inscribed simplex, surface area, stability, elementary symmetric means, Poisson--Delaunay
+tessellation}
+
+\begin{abstract}
+Among all simplices inscribed in a sphere, the regular simplex has the largest surface area, and more generally,
+for $0<\lambda\le2$, the largest sum of $\lambda$-th powers of the volumes of its $k$-dimensional faces. We prove a quadratic stability
+version of this fact with an explicit constant. If $S$ is an $n$-simplex with circumradius $R$, $2\le k\le n$ and
+$0<\lambda\le2$, then the sum of the $\lambda$-th powers of the $k$-face volumes of $S$ is at most
+$R^{k\lambda}$ times the same sum for the regular simplex of circumradius one, multiplied by
+$1-\delta^2/\bigl((4+n(n-1))\max\{1,4/(k\lambda)\}\bigr)$, where $\delta$ is the largest distance from a vertex of
+the rescaled simplex to the matching vertex of the nearest regular simplex. The exponent two cannot be lowered. For
+surface area in dimension $n\ge3$ this is the explicit stability estimate that Hug and Schneider noted was not
+available in their work on large typical cells of Poisson--Delaunay tessellations, and for volume it gives an
+explicit constant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $n\ge2$. An \emph{$n$-simplex} is the convex hull of $n+1$ affinely independent points of $\R^n$, its
+\emph{vertices}. Every $n$-simplex $S$ has a unique \emph{circumscribed sphere}, the sphere through all its vertices;
+we write $c(S)$ for its center and $R(S)$ for its radius. For $1\le k\le n$, a \emph{$k$-face} of $S$ is the convex
+hull of $k+1$ of its vertices, and $\vol_k$ denotes $k$-dimensional volume (Lebesgue measure in the affine hull). For
+$\lambda>0$ we write
+\begin{equation}\label{eq:F}
+F_{k,\lambda}(S)=\sum_{G\ \text{a $k$-face of $S$}}\vol_k(G)^{\lambda}.
+\end{equation}
+Thus $F_{n,1}$ is the volume and $F_{n-1,1}$ is the surface area of $S$. Let $T$ denote a regular $n$-simplex
+inscribed in the unit sphere $S^{n-1}$. All such simplices are congruent, so $F_{k,\lambda}(T)$ depends only on $n$,
+$k$ and $\lambda$. Since $F_{k,\lambda}(\rho S)=\rho^{k\lambda}F_{k,\lambda}(S)$ for every scaling factor $\rho>0$,
+the quantity
+\begin{equation}\label{eq:s}
+s_{k,\lambda}(S)=\frac{F_{k,\lambda}(S)}{R(S)^{k\lambda}\,F_{k,\lambda}(T)}
+\end{equation}
+is invariant under similarities. Tanner~\cite[Theorem and Corollary]{Tanner} proved that
+\[
+s_{k,\lambda}(S)\le1\qquad(2\le k\le n,\ 0<\lambda\le2)
+\]
+for every simplex $S$, with equality only for the regular simplex. In particular the regular simplex maximizes
+surface area among simplices inscribed in a given sphere, which is how Tanner's result is quoted in~\cite{HS05}. For
+edges, $k=1$, we have $F_{1,2}(S)=(n+1)^2R(S)^2(1-d^2)$, where $d$ is the distance from the centroid of the vertices to
+the center of the circumscribed sphere divided by $R(S)$. By the power mean inequality $s_{1,\lambda}\le1$ for
+$0<\lambda\le2$ as well, with equality only for the regular simplex when $\lambda<2$; when $\lambda=2$ every inscribed
+simplex whose centroid is the center attains the maximum. For $k\ge2$ the proof in Section~\ref{sec:proof} gives
+$s_{k,\lambda}(S)\le1$ again, together with a bound on the deficit.
+
+For $\lambda>2$ and $k<n$ the regular simplex is not the maximizer once $\lambda$ is large. A $k$-face of $T$ has
+circumradius less than $1$, so a regular $k$-simplex inscribed in the unit sphere of a $k$-dimensional linear
+subspace has larger volume. Completing it to an inscribed $n$-simplex gives a simplex with one ratio
+$\vol_k(G)/\vol_k(G_T)$ above $1$, where $G_T$ is a $k$-face of $T$, and the mean of the $\lambda$-th powers of the
+ratios then exceeds $1$ for large $\lambda$. For example, take $n=3$ and an equilateral triangle $Y_1Y_2Y_3$ inscribed in a
+great circle of the unit sphere; its area is $9/8$ times the area of a face of $T$. If $Y_4$ is a point of the sphere
+close to $Y_1$ but off that circle, the tetrahedron $Y_1Y_2Y_3Y_4$ has two faces close to $Y_1Y_2Y_3$ and two faces of
+small area, so
+the mean of the $\lambda$-th powers of its face ratios is close to $(9/8)^\lambda/2$. This exceeds $1$ for
+$\lambda>\ln2/\ln(9/8)=5.88\dots$.
+
+To measure how far $S$ is from being regular, move $S$ by a similarity so that its circumscribed sphere becomes the
+unit sphere centered at the origin, and compare its vertices with those of a regular simplex.
+
+\begin{definition}\label{def:delta}
+Fix the vertices $u_0,\dots,u_n$ of a regular $n$-simplex inscribed in $S^{n-1}$. Let $S$ be an $n$-simplex and let
+$x_0,\dots,x_n$ be the vertices of $(S-c(S))/R(S)$, in some order. Put
+\[
+\delta(S)=\min_{O\in\mathrm O(n)}\ \min_{\pi}\ \max_{0\le i\le n}\,|x_{\pi(i)}-Ou_i|,
+\]
+where $\mathrm O(n)$ is the group of orthogonal $n\times n$ matrices and $\pi$ runs over the permutations of
+$\{0,\dots,n\}$.
+\end{definition}
+
+The number $\delta(S)$ does not depend on the order of the $x_i$ or on the choice of the $u_i$. It does not change
+either if $O$ is restricted to rotations: a reflection maps the vertex set of a regular simplex centered at the origin
+to the image of that set under a rotation, because the transposition of two vertices is itself a reflection of the
+simplex, so an improper $O$ can be replaced by a rotation at the cost of a relabelling. Clearly $\delta(S)=0$ exactly
+when $S$ is regular. The number $\delta(S)$ is the deviation $\vartheta_1(S)$ of Hug and
+Schneider~\cite[Section~2]{HS05}: the simplices similar to $S$ with vertices on $S^{n-1}$ are exactly the images of
+$(S-c(S))/R(S)$ under orthogonal maps, so $\delta(S)$ is the least $\alpha$ for which some simplex similar to $S$,
+with vertices on the unit sphere, has its vertices within distance $\alpha$ of $u_0,\dots,u_n$ after a suitable
+labelling.
+
+In their earlier paper Hug and Schneider~\cite{HS04} measure the deviation from regularity by a quantity we denote $\vartheta(S)$: the
+least $\alpha$ such that, for some regular simplex $T'$ inscribed in $S^{n-1}$, every vertex of $(S-c(S))/R(S)$ lies
+within distance $\alpha$ of a vertex of $T'$ and every vertex of $T'$ lies within distance $\alpha$ of a vertex of
+$(S-c(S))/R(S)$. A matching as in Definition~\ref{def:delta} gives both properties, so $\vartheta(S)\le\delta(S)$,
+and every upper bound for $\delta(S)$ below is also one for $\vartheta(S)$. For small deviations the two agree: if
+$\vartheta(S)$ is less than half the edge length $\sqrt{2(n+1)/n}$ of $T'$, then each vertex of $S$ has exactly one
+vertex of $T'$ within distance $\vartheta(S)$, and since every vertex of $T'$ is reached, this assignment is a
+bijection, so $\delta(S)\le\vartheta(S)$.
+
+We prove that the deficit $1-s_{k,\lambda}(S)$ is at least an explicit constant times $\delta(S)^2$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$, $2\le k\le n$ and $0<\lambda\le2$. For every $n$-simplex $S$,
+\begin{equation}\label{eq:main}
+s_{k,\lambda}(S)\ \le\ 1-\frac{\delta(S)^2}{(4+n(n-1))\,\max\{1,\,4/(k\lambda)\}}.
+\end{equation}
+In fact, for every labelling of the vertices, the bound holds with $\delta(S)$ replaced by $\max_i|x_{i}-Ou_i|$,
+where $O$ is the orthogonal factor in the polar decomposition of the matrix $H$ of Section~\ref{sec:proof}; this
+quantity is at least $\delta(S)$.
+\end{theorem}
+
+In words: if the sum of the $\lambda$-th powers of the $k$-face volumes of an inscribed simplex is within a
+fraction $\varepsilon$ of its largest possible value, then, after rescaling to the unit sphere, every vertex lies
+within distance $\sqrt{(4+n(n-1))\max\{1,4/(k\lambda)\}\,\varepsilon}$ of the matching vertex of a regular simplex
+inscribed in the same sphere. For example, a triangle
+($n=k=2$, $\lambda=1$) inscribed in the unit circle whose area is at least $(1-\varepsilon)$ times the area
+$\frac{3\sqrt3}4$ of the equilateral triangle has its vertices within $\sqrt{12\varepsilon}$ of the vertices of an
+equilateral triangle inscribed in the same circle.
+Two cases are worth stating separately. For surface area ($k=n-1$, $\lambda=1$, $n\ge3$),
+\begin{equation}\label{eq:surface}
+\frac{F_{n-1,1}(S)}{R(S)^{n-1}F_{n-1,1}(T)}\ \le\ 1-\frac{\delta(S)^2}{(4+n(n-1))\max\{1,4/(n-1)\}},
+\end{equation}
+and the maximum equals $1$ once $n\ge5$. For volume ($k=n$, $\lambda=1$),
+\begin{equation}\label{eq:volume}
+\frac{\vol_n(S)}{R(S)^{n}\vol_n(T)}\ \le\ 1-\frac{\delta(S)^2}{(4+n(n-1))\max\{1,4/n\}}.
+\end{equation}
+
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof}. The exponent $2$ of $\delta$ is optimal
+(Proposition~\ref{prop:sharp}); for volume this was remarked by Hug and Schneider after the proof of Theorem~2
+of~\cite{HS04}. The constant is not: numerical tests in
+dimensions two to six never come closer than a factor $1.78$ to equality in~\eqref{eq:main}.
+
+\subsection*{Context}
+Hug and Schneider~\cite{HS04,HS05} studied typical cells of a stationary Poisson--Delaunay tessellation, conditioned
+on being large with respect to a size functional such as volume or surface area, and showed that such cells are
+close to regular simplices. Their quantitative results use a stability estimate for the size functional among
+inscribed simplices, of the form $s(S)\le1-c\,\vartheta(S)^2$, and an explicit $c$ makes the resulting bounds
+explicit (see~\cite[Section~2]{HS05}). Such an estimate for volume is Theorem~2 of~\cite{HS04}; it is proved by
+induction on the dimension, with a constant $c(n)>0$ that is not computed, and it is used in this form, with a
+constant depending only on the dimension, in later work on the $\beta$-Delaunay tessellation~\cite[(3.1)]{GKT22}. For
+surface area Hug and Schneider remark that in dimension at least three they do not have an explicit stability
+estimate~\cite[Section~2]{HS05}. Inequality~\eqref{eq:surface} provides one, and~\eqref{eq:volume} gives an explicit
+constant for volume.
+
+The proof is short. It writes the vertices as an affine image $x_i=Hu_i+b$ of the regular vertices, with an
+$n\times n$ matrix $H$ and a vector $b\in\R^n$. The idea is that a simplex inscribed in the sphere can only have
+large faces if this map is close to an isometry: on average, a $k$-face is stretched by the map in the way an
+average $k$-dimensional subspace is, and an inscribed simplex can stretch all directions at once only by being an
+orthogonal image of the regular one. The key
+observation (Lemma~\ref{lem:faces}) is that the mean of the squared ratios between the $k$-face volumes of $S$ and
+of $T$ equals the normalized $k$-th elementary symmetric mean $E_k$ of the eigenvalues of $H^{\top}H$. Maclaurin's
+inequality reduces every $k\ge2$ to $k=2$, where $E_2$ is an explicit quadratic in the eigenvalues, and the polar
+decomposition of $H$ converts the gap $1-E_2$ into a bound on the vertex displacement.
+
+Section~\ref{sec:prelim} collects the facts about the regular simplex and about symmetric means that we use.
+Section~\ref{sec:faces} proves the face-volume identity, Lemma~\ref{lem:faces}. Section~\ref{sec:proof} proves
+Theorem~\ref{thm:main}, and Section~\ref{sec:sharp} shows that the exponent two is optimal. Section~\ref{sec:numerics}
+reports a numerical check, and a table of symbols closes the paper.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $m=n+1$ and $u_0,\dots,u_n$ are the vertices of a regular $n$-simplex $T$ inscribed in $S^{n-1}$. They
+satisfy
+\begin{equation}\label{eq:frame}
+|u_i|=1,\qquad \sum_{i=0}^n u_i=0,\qquad u_i\cdot u_j=-\frac1n\ (i\ne j),\qquad \sum_{i=0}^n u_iu_i^{\top}=\frac
+mn\,\Id .
+\end{equation}
+The first three are standard. For the last, the matrix $M=\sum_iu_iu_i^{\top}$ satisfies
+$Mu_j=u_j-\frac1n\sum_{i\ne j}u_i=u_j+\frac1nu_j$, and the $u_j$ span $\R^n$.
+
+\subsection*{Elementary symmetric means}
+For nonnegative numbers $\mu_1,\dots,\mu_n$ and $0\le j\le n$ let $e_j(\mu)$ be the $j$-th elementary symmetric
+polynomial and $E_j(\mu)=e_j(\mu)/\binom nj$ its mean, so $E_0=1$ and $E_1$ is the arithmetic mean $\bar\mu$.
+
+\begin{lemma}[Maclaurin's inequality {\cite{HLP}}]\label{lem:maclaurin}
+If $\mu_1,\dots,\mu_n\ge0$ and $2\le k\le n$, then $E_k(\mu)^{1/k}\le E_2(\mu)^{1/2}$.
+\end{lemma}
+
+We also need $E_2$ in terms of the mean and the spread. With
+$V(\mu)=\sum_{i=1}^n(\mu_i-\bar\mu)^2$ we have $\sum\mu_i^2=V+n\bar\mu^2$ and $e_2=\frac12\bigl((\sum\mu_i)^2-\sum\mu_i^2\bigr)$, hence
+\begin{equation}\label{eq:E2}
+E_2(\mu)=\frac{n^2\bar\mu^2-V-n\bar\mu^2}{n(n-1)}=\bar\mu^{\,2}-\frac{V(\mu)}{n(n-1)}.
+\end{equation}
+
+\subsection*{The affine map}
+Let $x_0,\dots,x_n$ be points of $S^{n-1}$ spanning an $n$-simplex. Since the $u_i$ are affinely independent, there
+are a unique $n\times n$ matrix $H$ and a unique vector $b\in\R^n$ with
+\begin{equation}\label{eq:affine}
+x_i=Hu_i+b\qquad(0\le i\le n).
+\end{equation}
+Summing and using $\sum u_i=0$ gives $b=\frac1m\sum_ix_i$, the centroid of the $x_i$; in particular $|b|\le1$. The
+matrix $H$ is invertible because the $x_i$ are affinely independent. Let $\mu_1,\dots,\mu_n>0$ be the eigenvalues of
+$H^{\top}H$, that is, the squared singular values of $H$.
+
+\begin{lemma}\label{lem:mean}
+$\bar\mu=1-|b|^2$.
+\end{lemma}
+
+\begin{proof}
+Since every $x_i$ is a unit vector,
+\begin{align*}
+m=\sum_i|Hu_i+b|^2&=\sum_iu_i^{\top}H^{\top}Hu_i+2b\cdot H\sum_iu_i+m|b|^2\\
+&=\tr\Bigl(H^{\top}H\sum_iu_iu_i^{\top}\Bigr)+m|b|^2=\frac mn\tr(H^{\top}H)+m|b|^2,
+\end{align*}
+by~\eqref{eq:frame}, where $\tr$ denotes the trace. Divide by $m$ and use $\tr(H^{\top}H)=n\bar\mu$.
+\end{proof}
+
+\section{Face volumes and elementary symmetric means}\label{sec:faces}
+
+For a set $I\subset\{0,\dots,n\}$ with $k+1$ elements let $G_I(x)$ and $G_I(u)$ be the $k$-faces with vertex sets
+$\{x_i:i\in I\}$ and $\{u_i:i\in I\}$, and put
+\[
+r_I=\frac{\vol_k G_I(x)}{\vol_k G_I(u)} .
+\]
+All the faces $G_I(u)$ of the regular simplex are congruent. There are $N=\binom m{k+1}$ sets $I$.
+
+\begin{lemma}\label{lem:faces}
+For $1\le k\le n$,
+\[
+\frac1N\sum_{|I|=k+1}r_I^2=E_k(\mu).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the $k$-th exterior power $\Lambda^k\R^n$ with the inner product in which the wedge products of an
+orthonormal basis form an orthonormal basis; it has dimension $\binom nk$. For vectors $v_1,\dots,v_k$,
+$|v_1\wedge\dots\wedge v_k|$ is the $k$-volume of the parallelepiped they span, so a $k$-simplex with vertices
+$y_0,\dots,y_k$ has volume $\frac1{k!}|(y_1-y_0)\wedge\dots\wedge(y_k-y_0)|$. A linear map $A$ of $\R^n$ acts on
+$\Lambda^k\R^n$ by $\Lambda^kA(v_1\wedge\dots\wedge v_k)=Av_1\wedge\dots\wedge Av_k$, and
+$\Lambda^k(A^{\top})=(\Lambda^kA)^{\top}$, $\Lambda^k(AB)=\Lambda^kA\,\Lambda^kB$.
+
+Fix $I=\{i_0,\dots,i_k\}$ and let $w_I=(u_{i_1}-u_{i_0})\wedge\dots\wedge(u_{i_k}-u_{i_0})$ and
+$\hat w_I=w_I/|w_I|$. By~\eqref{eq:affine}, $x_{i_j}-x_{i_0}=H(u_{i_j}-u_{i_0})$, so
+\[
+r_I=\frac{|\Lambda^kH\,w_I|}{|w_I|}=|\Lambda^kH\,\hat w_I|,\qquad
+r_I^2=\bigl\langle\Lambda^k(H^{\top}H)\,\hat w_I,\hat w_I\bigr\rangle .
+\]
+Up to sign, $\hat w_I$ does not depend on which vertex of $I$ is listed first or on the order of the others.
+
+We claim that
+\begin{equation}\label{eq:tight}
+P:=\sum_{|I|=k+1}\hat w_I\hat w_I^{\top}=\frac N{\binom nk}\,\Id_{\Lambda^k\R^n}.
+\end{equation}
+The symmetric group $\mathfrak S_m$ acts on $\R^n$ by orthogonal maps permuting the $u_i$: the linear map $g_\sigma$
+with $g_\sigma u_i=u_{\sigma(i)}$ exists because the $u_i$ satisfy only the relation $\sum u_i=0$, and it is
+orthogonal by the third relation in~\eqref{eq:frame}. This is the standard representation of $\mathfrak S_m$, and
+$\Lambda^kg_\sigma\,\hat w_I=\pm\hat w_{\sigma(I)}$. Hence $\Lambda^kg_\sigma\,P\,(\Lambda^kg_\sigma)^{\top}=P$
+for every $\sigma$. The representation $\Lambda^k$ of the standard representation is irreducible for
+$0\le k\le m-1$, over $\mathbb C$~\cite{FH}. The symmetric matrix $P$ commutes with every
+$\Lambda^kg_\sigma$, so each of its real eigenspaces is invariant under the group; the complexification of such an
+eigenspace is then an invariant complex subspace, hence all of $\Lambda^k\mathbb C^n$. So $P$ has a single
+eigenvalue, that is, $P$ is a multiple of the identity. Comparing traces ($\tr P=N$, since each $\hat w_I$ is a unit
+vector) proves~\eqref{eq:tight}.
+
+Consequently
+\[
+\sum_Ir_I^2=\tr\bigl(\Lambda^k(H^{\top}H)\,P\bigr)=\frac N{\binom nk}\tr\Lambda^k(H^{\top}H)=\frac
+N{\binom nk}\,e_k(\mu),
+\]
+because the eigenvalues of $\Lambda^k(H^{\top}H)$ are the products $\mu_{j_1}\cdots\mu_{j_k}$ over
+$j_1<\dots<j_k$. Dividing by $N$ gives the lemma.
+\end{proof}
+
+For $k=n-1$ the lemma can also be seen directly: the facet opposite $x_i$ has outer normal $\pm u_i$ before the map,
+and its volume ratio is $|\operatorname{cof}(H)u_i|$, where $\operatorname{cof}(H)$ is the cofactor matrix; averaging
+with~\eqref{eq:frame} gives $\frac1n\|\operatorname{cof}(H)\|_F^2=E_{n-1}(\mu)$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Both sides of~\eqref{eq:main} are invariant under similarities, so we may assume $c(S)=0$ and $R(S)=1$. Label the
+vertices $x_0,\dots,x_n$ of $S$ in any order and define $H$, $b$ and $\mu$ by~\eqref{eq:affine}. Write
+$s=s_{k,\lambda}(S)$ and $V=V(\mu)$.
+
+\emph{Step 1: $s$ against $E_2$.} All $k$-faces of $T$ have the same volume, so $s$ is the average of $r_I^\lambda$
+over the $N$ sets $I$. Since $\lambda\le2$, the function $t\mapsto t^{\lambda/2}$ is concave on $[0,\infty)$, and
+Jensen's inequality with Lemma~\ref{lem:faces} gives
+\[
+s=\frac1N\sum_I(r_I^2)^{\lambda/2}\le\Bigl(\frac1N\sum_Ir_I^2\Bigr)^{\lambda/2}=E_k(\mu)^{\lambda/2}.
+\]
+By Lemma~\ref{lem:maclaurin}, $s^{2/(k\lambda)}\le E_k(\mu)^{1/k}\le E_2(\mu)^{1/2}$, that is,
+\[
+s^{h}\le E_2(\mu),\qquad h=\frac4{k\lambda}.
+\]
+By~\eqref{eq:E2} and Lemma~\ref{lem:mean}, $E_2(\mu)=(1-|b|^2)^2-V/(n(n-1))$. Since $0\le1-|b|^2\le1$, we have
+$(1-|b|^2)^2\le1-|b|^2$, and therefore
+\begin{equation}\label{eq:gap}
+1-s^{h}\ \ge\ |b|^2+\frac{V}{n(n-1)} .
+\end{equation}
+In particular $s\le1$.
+
+\emph{Step 2: the vertex displacement.} Write $H=OQ$ with $O$ orthogonal and $Q=(H^{\top}H)^{1/2}$ symmetric
+positive definite (the polar decomposition). The eigenvalues of $Q$ are $\sqrt{\mu_j}$. For each $i$,
+\[
+|x_i-Ou_i|=|O(Q-\Id)u_i+b|\le\|Q-\Id\|+|b|=\max_j|\sqrt{\mu_j}-1|+|b|,
+\]
+where $\|\cdot\|$ is the operator norm. For $\mu\ge0$, $|\sqrt\mu-1|=|\mu-1|/(\sqrt\mu+1)\le|\mu-1|$, and
+$|\mu_j-1|\le|\mu_j-\bar\mu|+|\bar\mu-1|\le\sqrt V+|b|^2\le\sqrt V+|b|$, using Lemma~\ref{lem:mean} and $|b|\le1$.
+Hence
+\[
+\delta(S)\le\max_i|x_i-Ou_i|\le2|b|+\sqrt V .
+\]
+By the Cauchy--Schwarz inequality,
+\[
+\bigl(2|b|+\sqrt V\bigr)^2=\Bigl(2\cdot|b|+\sqrt{n(n-1)}\cdot\sqrt{\tfrac{V}{n(n-1)}}\Bigr)^2\le
+\bigl(4+n(n-1)\bigr)\Bigl(|b|^2+\frac V{n(n-1)}\Bigr).
+\]
+Combined with~\eqref{eq:gap},
+\begin{equation}\label{eq:step2}
+\delta(S)^2\le\bigl(4+n(n-1)\bigr)\bigl(1-s^h\bigr).
+\end{equation}
+
+\emph{Step 3: removing the power.} For $0\le s\le1$ and $h>0$ we have $1-s^h\le\max\{1,h\}(1-s)$: if $h\le1$ then
+$s^h\ge s$, and if $h\ge1$ then $1-s^h=\int_s^1ht^{h-1}\,dt\le h(1-s)$. Inserting this in~\eqref{eq:step2} gives
+\[
+\delta(S)^2\le\bigl(4+n(n-1)\bigr)\max\{1,4/(k\lambda)\}\,(1-s),
+\]
+which is~\eqref{eq:main}. The labelling of the $x_i$ was arbitrary, and the middle term of the displayed chain in
+Step~2 is the quantity named in the last sentence of the theorem. \qed
+
+\begin{remark}
+The hypothesis $k\ge2$ enters only through Maclaurin's inequality. For $k=1$ the mean of $r_I^2$ is $E_1=1-|b|^2$,
+which does not control the spread $V$; for the perimeter of a triangle Hug and Schneider give a separate explicit
+estimate~\cite[Section~2]{HS05}. The hypothesis $\lambda\le2$ enters only through Jensen's inequality.
+\end{remark}
+
+\section{The exponent two is optimal}\label{sec:sharp}
+
+This section shows that the square of $\delta(S)$ in Theorem~\ref{thm:main} cannot be replaced by a smaller power,
+by moving one vertex of the regular simplex along a great circle, and computes the leading term of the surface-area deficit
+along these curves.
+
+\begin{proposition}\label{prop:sharp}
+Let $n\ge2$, $2\le k\le n$ and $\lambda>0$. There are simplices $S_t$, $t\to0$, with $\delta(S_t)\ge\frac2{n+1}\sin\frac{|t|}2$
+and $1-s_{k,\lambda}(S_t)=O(t^2)$. Hence no inequality $1-s_{k,\lambda}(S)\ge c\,\delta(S)^p$ with $c>0$ and $p<2$
+holds for all $S$.
+\end{proposition}
+
+\begin{proof}
+Let $w$ be a unit vector orthogonal to $u_0$ (we write $w\perp u_0$) and let $S_t$ have vertices $x_0(t)=\cos t\,u_0+\sin t\,w$ and
+$x_i=u_i$ for $i\ge1$. For small $|t|$ these points are affinely independent and lie on $S^{n-1}$, so $c(S_t)=0$ and
+$R(S_t)=1$. For any orthogonal $O$ and any labelling, the largest of the distances $|x_{\pi(i)}-Ou_i|$ is at least
+their average, which by the triangle inequality is at least the length of the average of the differences, namely
+$\bigl|\frac1m\sum_ix_i-\frac1m\sum_iOu_i\bigr|=\bigl|\frac1m\sum_ix_i\bigr|$. This equals
+$\frac1m|(\cos t-1)u_0+\sin t\,w|=\frac2m\sin\frac{|t|}2$.
+
+On the other hand, every $k$-face volume of $S_t$ is a smooth positive function of $t$ near $0$, so
+$f_w(t)=s_{k,\lambda}(S_t)$ is smooth in $t$, and $f_w(0)=s_{k,\lambda}(T)=1$. Its derivative at $t=0$ is the
+derivative of $s_{k,\lambda}$, as a function of the first vertex, at $u_0$ in the tangent direction $w$, so
+$f_w'(0)=\langle a,w\rangle$ for a vector $a$ orthogonal to $u_0$ that does not depend on $w$. Let $g$ be an
+orthogonal map of $\R^n$ that fixes $u_0$ and permutes $u_1,\dots,u_n$ (it exists, as in the proof of
+Lemma~\ref{lem:faces}). The simplex $gS_t$ has vertices $\cos t\,u_0+\sin t\,gw$ and $u_1,\dots,u_n$ in another
+order, so it is the simplex built in the same way from the direction $gw$, and it is congruent to $S_t$. Hence
+$f_{gw}=f_w$, so $\langle g^{\top}a,w\rangle=\langle a,gw\rangle=\langle a,w\rangle$ for every unit vector
+$w\perp u_0$, and $g^{\top}a=a$ for every such $g$. A vector fixed by all permutations of $u_1,\dots,u_n$ is a
+multiple of $u_1+\dots+u_n=-u_0$, and $a$ is orthogonal to $u_0$, so $a=0$. Therefore $f_w'(0)=0$, and Taylor's
+theorem gives $|1-s_{k,\lambda}(S_t)|=O(t^2)$ as $t\to0$, with an implied constant that depends on $n$, $k$,
+$\lambda$ and $w$.
+\end{proof}
+
+\begin{remark}
+For surface area the second-order term along the curves $S_t$ can be computed exactly: for every $n\ge2$ and every
+unit vector $w\perp u_0$,
+\begin{equation}\label{eq:Ln}
+1-s_{n-1,1}(S_t)=L_nt^2+O(t^3),\qquad L_n=\frac{(n-1)^2}{2n(n+1)}.
+\end{equation}
+To see this, fix $j\ge1$ and let $\Phi_j$ be the $(n-2)$-face of $T$ with vertices $u_i$, $i\ne0,j$. The facet of
+$S_t$ opposite $u_j$ is the convex hull of $x_0(t)$ and $\Phi_j$, so its $(n-1)$-volume is
+$\mathrm{vol}_{n-2}(\Phi_j)\,\zeta_j(t)/(n-1)$, where $\zeta_j(t)$ is the distance from $x_0(t)$ to the affine hull
+of $\Phi_j$. The faces $\Phi_j$ are congruent, and the facet opposite $x_0(t)$ does not move, so
+\[
+s_{n-1,1}(S_t)=\frac1{n+1}\Bigl(1+\sum_{j=1}^n\frac{\zeta_j(t)}{\zeta_j(0)}\Bigr).
+\]
+By~\eqref{eq:frame}, $u_0\cdot u_i=u_j\cdot u_i=-1/n$ for $i\ne0,j$, so the plane spanned by $u_0$ and $u_j$ is
+orthogonal to the affine hull of $\Phi_j$; that hull passes through the centroid $-(u_0+u_j)/(n-1)$ of $\Phi_j$.
+Projecting $x_0(t)+(u_0+u_j)/(n-1)$ onto the orthonormal pair $u_0$, $(u_j+u_0/n)/\sqrt{1-1/n^2}$ gives
+\[
+\zeta_j(t)^2=\Bigl(\cos t+\frac1n\Bigr)^2+(\omega_j\sin t+\beta)^2,\qquad
+\omega_j=\frac{w\cdot u_j}{\sqrt{1-1/n^2}},\qquad \beta=\frac{\sqrt{1-1/n^2}}{n-1}.
+\]
+Write $Z^2=\zeta_j(0)^2=(n+1)/(n-1)$; note $\beta^2=(n+1)/(n^2(n-1))$. Then
+$\zeta_j(t)^2=Z^2+2\beta\omega_jt+(\omega_j^2-1-\frac1n)t^2+O(t^3)$, and the expansion
+$\sqrt{1+y}=1+\frac y2-\frac{y^2}8+O(y^3)$, $y\to0$, gives
+\[
+\frac{\zeta_j(t)}{Z}=1+\frac{\beta\omega_j}{Z^2}\,t+\Bigl(\frac{\omega_j^2-1-1/n}{2Z^2}-\frac{\beta^2\omega_j^2}{2Z^4}\Bigr)t^2
++O(t^3).
+\]
+Since $w\perp u_0$, \eqref{eq:frame} gives $\sum_{j\ge1}w\cdot u_j=-w\cdot u_0=0$ and
+$\sum_{j\ge1}(w\cdot u_j)^2=\frac{n+1}n$, so $\sum_{j\ge1}\omega_j=0$ and $\sum_{j\ge1}\omega_j^2=\frac n{n-1}$.
+Summing over $j$, the linear terms cancel and
+\[
+\sum_{j=1}^n\frac{\zeta_j(t)}{Z}=n+\Bigl(\frac{1+n-n^2}{2(n+1)}-\frac1{2n(n+1)}\Bigr)t^2+O(t^3)
+=n-\frac{(n-1)^2}{2n}\,t^2+O(t^3),
+\]
+which is~\eqref{eq:Ln}. In particular the limit does not depend on $w$.
+
+Let $O_t$ be the rotation by the angle $t/2$ in the plane spanned by $u_0$ and $w$,
+fixing the orthogonal complement of that plane. Then $|x_0(t)-O_tu_0|=2\sin\frac{|t|}4$, and
+$|u_i-O_tu_i|\le2\sin\frac{|t|}4$ for $i\ge1$, so $\delta(S_t)\le2\sin\frac{|t|}4$. Hence the ratio
+$(1-s_{n-1,1}(S_t))/\delta(S_t)^2$ is asymptotically at least $4L_n=2(n-1)^2/(n(n+1))$, which is at least $1/2$ for
+$n\ge3$. So along these curves~\eqref{eq:surface}, whose constant is $1/(4+n(n-1))$ for $n\ge5$, is far from
+equality, by a factor of order $n^2$ at least.
+\end{remark}
+
+\section{Numerical check}\label{sec:numerics}
+
+The script \texttt{check\_surface\_stability.py} (see the section on code and data availability) tests
+Lemma~\ref{lem:faces} and Theorem~\ref{thm:main} on random inscribed simplices. Lemma~\ref{lem:faces} holds to
+within $3\times10^{-15}$ for $n=2,\dots,6$ and all $k$. Inequality~\eqref{eq:main}, with $\delta(S)$ replaced by the
+larger quantity $\max_i|x_i-Ou_i|$ from Step~2, was tested on $10{,}440$ cases ($n=2,\dots,6$, $2\le k\le n$,
+$\lambda\in\{\frac12,1,2\}$, perturbations of the regular simplex of several sizes and random simplices); there was
+no violation, and the smallest ratio of the right-hand gap to the left-hand gap was $1.78$. The script also prints
+the limits in the remark of Section~\ref{sec:sharp}.
+
+\section{Summary and open questions}\label{sec:open}
+
+For $n\ge2$, $2\le k\le n$ and $0<\lambda\le2$, Theorem~\ref{thm:main} bounds the deficit $1-s_{k,\lambda}(S)$ of an
+inscribed simplex from below by $\delta(S)^2$ divided by an explicit constant of order $n^2$. Proposition~\ref{prop:sharp}
+shows that the exponent two cannot be lowered. Three questions remain.
+\begin{enumerate}
+\item The best constant. For surface area and $n\ge5$, let $c_n$ be the largest constant $c$ such that
+$1-s_{n-1,1}(S)\ge c\,\delta(S)^2$ for every inscribed simplex $S$. Theorem~\ref{thm:main} gives
+$c_n\ge1/(4+n(n-1))$. In the other direction $c_n\le1/2$: if all vertices of $S$ lie close to one point $p$ of
+$S^{n-1}$, then $s_{n-1,1}(S)$ is close to $0$, and for every orthogonal $O$ some $Ou_i$ has $\langle Ou_i,p\rangle\le0$
+because $u_0+\dots+u_n=0$, so $\delta(S)^2$ is at least $2$ minus a small quantity. The two bounds differ by a factor of order
+$n^2$. Along the curves $S_t$ the ratio is asymptotically at least $1/2$, by the remark in
+Section~\ref{sec:sharp}, so these curves do not lower the upper bound.
+\item Edges, $k=1$. For $\lambda=2$ there is no stability in terms of $\delta$, since every inscribed simplex whose
+centroid is the center attains the maximum. For $n=2$ and $\lambda=1$ (the perimeter of a triangle) Hug and Schneider
+prove an explicit estimate~\cite[(4) and Section~4]{HS05}. For $n\ge3$ and $0<\lambda<2$ the regular simplex is the
+unique maximizer, but Step~1 of Section~\ref{sec:proof} uses $k\ge2$, and we have no explicit estimate.
+\item Powers $\lambda>2$. For $k<n$ the regular simplex is not the maximizer once $\lambda$ is large, and for $n=3$,
+$k=2$ the example in Section~\ref{sec:intro} shows that this happens for every $\lambda>\ln2/\ln(9/8)$. We do not know the
+least such $\lambda$, for any $n$ and $k$.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Code and data availability}
+The script \texttt{check\_surface\_stability.py} of Section~\ref{sec:numerics} and its output are in the repository
+\url{https://github.com/yspennstate/explicit-stability-inscribed-simplex}, together with the source of this paper.
+The Math Brain code and tests are in~\cite{MathBrainRepo}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI) proposed Theorem~\ref{thm:main} and its proof. Claude Opus~5.5
+(Anthropic), working in Claude Code, checked the proof, wrote and ran the numerical tests of
+Section~\ref{sec:numerics} and wrote the paper; a second Claude agent refereed the manuscript. The question comes from Hug and Schneider~\cite{HS05}, the
+maximality of the regular simplex is Tanner's~\cite{Tanner}, and the proof uses Maclaurin's
+inequality~\cite{HLP} and the irreducibility of the exterior powers of the standard representation~\cite{FH}. The new
+steps are Lemma~\ref{lem:faces} and Section~\ref{sec:proof}; Proposition~\ref{prop:sharp} carries Hug and Schneider's
+remark on the exponent for volume~\cite{HS04} over to the functionals $s_{k,\lambda}$. The author directed the work and is responsible for its content and
+dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\noindent\begin{tabular}{@{}p{0.2\textwidth}p{0.58\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where defined\\
+\midrule
+$n$, $m$ & dimension; $m=n+1$, the number of vertices & Sections~\ref{sec:intro}, \ref{sec:prelim}\\
+$S$, $c(S)$, $R(S)$ & an $n$-simplex; center and radius of its circumscribed sphere & Section~\ref{sec:intro}\\
+$\vol_k$ & $k$-dimensional volume & Section~\ref{sec:intro}\\
+$k$, $\lambda$ & face dimension; power of the face volumes & \eqref{eq:F}\\
+$F_{k,\lambda}(S)$ & sum of $\vol_k(G)^\lambda$ over the $k$-faces $G$ of $S$ & \eqref{eq:F}\\
+$T$, $u_0,\dots,u_n$ & regular simplex inscribed in $S^{n-1}$; its vertices & Section~\ref{sec:intro}\\
+$s_{k,\lambda}(S)$, $s$ & normalized functional $F_{k,\lambda}(S)/(R^{k\lambda}F_{k,\lambda}(T))$ & \eqref{eq:s}\\
+$x_0,\dots,x_n$ & vertices of $S$ after moving its circumsphere to $S^{n-1}$ & Definition~\ref{def:delta}\\
+$\delta(S)$ & deviation from regularity, by matching the vertices & Definition~\ref{def:delta}\\
+$\vartheta(S)$ & deviation of~\cite{HS04}, by vertex sets; $\vartheta\le\delta$ & Section~\ref{sec:intro}\\
+$\mathrm O(n)$, $O$ & orthogonal group; an orthogonal matrix & Definition~\ref{def:delta}\\
+$H$, $b$ & linear part and translation with $x_i=Hu_i+b$; $b$ is the centroid & \eqref{eq:affine}\\
+$\mu_j$, $\bar\mu$ & eigenvalues of $H^{\top}H$; their mean, $1-|b|^2$ & \eqref{eq:affine}, Lemma~\ref{lem:mean}\\
+$e_j$, $E_j$ & elementary symmetric polynomial; its mean $e_j/\binom nj$ & Section~\ref{sec:prelim}\\
+$V$ & $\sum_j(\mu_j-\bar\mu)^2$ & \eqref{eq:E2}\\
+$I$, $N$ & set of $k+1$ vertex indices; $N=\binom m{k+1}$ & Section~\ref{sec:faces}\\
+$G_I(x)$, $r_I$ & the $k$-face on $I$; its volume ratio to the regular face & Section~\ref{sec:faces}\\
+$\Lambda^k$, $w_I$, $\hat w_I$ & $k$-th exterior power; edge wedge of face $I$; its normalization & Lemma~\ref{lem:faces}\\
+$P$ & $\sum_I\hat w_I\hat w_I^{\top}$ & \eqref{eq:tight}\\
+$\tr$ & trace of a square matrix & Lemma~\ref{lem:mean}\\
+$w\perp u_0$ & $w$ is orthogonal to $u_0$ &Section~\ref{sec:sharp}\\
+$\mathfrak S_m$, $g_\sigma$ & symmetric group; orthogonal map with $g_\sigma u_i=u_{\sigma(i)}$ & Lemma~\ref{lem:faces}\\
+$Q$ & $(H^{\top}H)^{1/2}$, so $H=OQ$ & Section~\ref{sec:proof}\\
+$h$ & $4/(k\lambda)$ & Section~\ref{sec:proof}\\
+$\rho$ & a scaling factor & Section~\ref{sec:intro}\\
+$d$ & distance from the centroid of the vertices to $c(S)$, divided by $R(S)$ & Section~\ref{sec:intro}\\
+$\alpha$ & a distance, in the description of $\delta$ & Section~\ref{sec:intro}\\
+$\Id$ & identity map & Section~\ref{sec:prelim}\\
+$v_1,\dots,v_k$, $A$ & vectors in $\R^n$; a linear map of $\R^n$ & Section~\ref{sec:faces}\\
+$S_t$, $w$ & one-vertex perturbation of $T$; its direction & Proposition~\ref{prop:sharp}\\
+$f_w$, $a$ & $t\mapsto s_{k,\lambda}(S_t)$; the vector with $f_w'(0)=\langle a,w\rangle$ & Proposition~\ref{prop:sharp}\\
+$\Phi_j$, $\zeta_j(t)$ & face of $T$ without $u_0,u_j$; distance from $x_0(t)$ to its affine hull & Section~\ref{sec:sharp}\\
+$\omega_j$, $\beta$, $Z$ & $w\cdot u_j/\sqrt{1-1/n^2}$; $\sqrt{1-1/n^2}/(n-1)$; $\zeta_j(0)$ & Section~\ref{sec:sharp}\\
+$L_n$, $c_n$ & $(n-1)^2/(2n(n+1))$; best constant in~\eqref{eq:surface} & Sections~\ref{sec:sharp}, \ref{sec:open}\\
+$Y_1,\dots,Y_4$ & vertices of the tetrahedron in the example for $\lambda>2$ & Section~\ref{sec:intro}\\
+$O_t$ & rotation by $t/2$ in the plane of $u_0$ and $w$ & Section~\ref{sec:sharp}\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{10}
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory: A First Course}, Graduate Texts in Mathematics \textbf{129},
+Springer, New York, 1991.
+
+\bibitem{GKT22}
+A.~Gusakova, Z.~Kabluchko and C.~Th\"ale, The $\beta$-Delaunay tessellation III: Kendall's problem and limit theorems
+in high dimensions, \emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{19} (2022), \url{https://doi.org/10.30757/ALEA.v19-02};
+arXiv:2104.07348.
+
+\bibitem{HLP}
+G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, Cambridge,
+1952.
+
+\bibitem{HS04}
+D.~Hug and R.~Schneider, Large cells in Poisson--Delaunay tessellations, \emph{Discrete Comput. Geom.} \textbf{31}
+(2004), 503--514, \url{https://doi.org/10.1007/s00454-003-0818-3}.
+
+\bibitem{HS05}
+D.~Hug and R.~Schneider, Large typical cells in Poisson--Delaunay mosaics, \emph{Rev. Roumaine Math. Pures Appl.}
+\textbf{50} (2005), 657--670. Section and equation numbers are cited as in the authors' preprint,
+\url{https://web.archive.org/web/20210506194446/https://www.math.kit.edu/stoch/~hug/media/34.pdf}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\bibitem{Tanner}
+R.~M.~Tanner, Some content maximizing properties of the regular simplex, \emph{Pacific J. Math.} \textbf{52}
+(1974), 611--616, \url{https://doi.org/10.2140/pjm.1974.52.611}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,73 @@
+identity mean r^2 = E_k: max error 2.89e-15 over n=2..6, all k
+inequality checked 10440 times, no violation
+smallest (1-s) C / d^2 per (n, k, lambda) (>= 1 means the bound holds):
+  n=2 k=2 lambda=0.5  7.0289
+  n=2 k=2 lambda=1.0  3.5607
+  n=2 k=2 lambda=2.0  1.7805
+  n=3 k=2 lambda=0.5  5.7301
+  n=3 k=2 lambda=1.0  5.1915
+  n=3 k=2 lambda=2.0  3.5791
+  n=3 k=3 lambda=0.5  9.4082
+  n=3 k=3 lambda=1.0  5.3870
+  n=3 k=3 lambda=2.0  4.1254
+  n=4 k=2 lambda=0.5  6.8021
+  n=4 k=2 lambda=1.0  6.2666
+  n=4 k=2 lambda=2.0  4.5286
+  n=4 k=3 lambda=0.5  11.8860
+  n=4 k=3 lambda=1.0  9.3079
+  n=4 k=3 lambda=2.0  7.7452
+  n=4 k=4 lambda=0.5  13.7692
+  n=4 k=4 lambda=1.0  7.7667
+  n=4 k=4 lambda=2.0  7.8942
+  n=5 k=2 lambda=0.5  8.5135
+  n=5 k=2 lambda=1.0  7.7174
+  n=5 k=2 lambda=2.0  6.4296
+  n=5 k=3 lambda=0.5  13.9774
+  n=5 k=3 lambda=1.0  11.8358
+  n=5 k=3 lambda=2.0  13.6533
+  n=5 k=4 lambda=0.5  20.1374
+  n=5 k=4 lambda=1.0  14.6847
+  n=5 k=4 lambda=2.0  15.8737
+  n=5 k=5 lambda=0.5  22.1444
+  n=5 k=5 lambda=1.0  15.7612
+  n=5 k=5 lambda=2.0  15.9208
+  n=6 k=2 lambda=0.5  13.5823
+  n=6 k=2 lambda=1.0  11.9841
+  n=6 k=2 lambda=2.0  9.1272
+  n=6 k=3 lambda=0.5  19.3608
+  n=6 k=3 lambda=1.0  16.3287
+  n=6 k=3 lambda=2.0  18.1014
+  n=6 k=4 lambda=0.5  22.5672
+  n=6 k=4 lambda=1.0  17.2644
+  n=6 k=4 lambda=2.0  21.6393
+  n=6 k=5 lambda=0.5  25.4828
+  n=6 k=5 lambda=1.0  21.3532
+  n=6 k=5 lambda=2.0  22.2481
+  n=6 k=6 lambda=0.5  28.0990
+  n=6 k=6 lambda=1.0  22.2403
+  n=6 k=6 lambda=2.0  22.3084
+one vertex moved by angle t, surface area (k=n-1, lambda=1): deficit / t^2
+  n=3 t=1e-01  (1-s)/t^2 = 0.16574   |centroid|/t = 0.24990 (1/(n+1) = 0.25000)   (1-s)/|centroid|^2 = 2.654
+  n=3 t=1e-02  (1-s)/t^2 = 0.16659   |centroid|/t = 0.25000 (1/(n+1) = 0.25000)   (1-s)/|centroid|^2 = 2.665
+  n=3 t=1e-03  (1-s)/t^2 = 0.16666   |centroid|/t = 0.25000 (1/(n+1) = 0.25000)   (1-s)/|centroid|^2 = 2.667
+    predicted (n-1)^2/(2n(n+1)) = 0.16667
+  n=4 t=1e-01  (1-s)/t^2 = 0.22482   |centroid|/t = 0.19992 (1/(n+1) = 0.20000)   (1-s)/|centroid|^2 = 5.625
+  n=4 t=1e-02  (1-s)/t^2 = 0.22500   |centroid|/t = 0.20000 (1/(n+1) = 0.20000)   (1-s)/|centroid|^2 = 5.625
+  n=4 t=1e-03  (1-s)/t^2 = 0.22500   |centroid|/t = 0.20000 (1/(n+1) = 0.20000)   (1-s)/|centroid|^2 = 5.625
+    predicted (n-1)^2/(2n(n+1)) = 0.22500
+  n=5 t=1e-01  (1-s)/t^2 = 0.26708   |centroid|/t = 0.16660 (1/(n+1) = 0.16667)   (1-s)/|centroid|^2 = 9.623
+  n=5 t=1e-02  (1-s)/t^2 = 0.26673   |centroid|/t = 0.16667 (1/(n+1) = 0.16667)   (1-s)/|centroid|^2 = 9.602
+  n=5 t=1e-03  (1-s)/t^2 = 0.26667   |centroid|/t = 0.16667 (1/(n+1) = 0.16667)   (1-s)/|centroid|^2 = 9.600
+    predicted (n-1)^2/(2n(n+1)) = 0.26667
+  n=6 t=1e-01  (1-s)/t^2 = 0.29767   |centroid|/t = 0.14280 (1/(n+1) = 0.14286)   (1-s)/|centroid|^2 = 14.598
+  n=6 t=1e-02  (1-s)/t^2 = 0.29765   |centroid|/t = 0.14286 (1/(n+1) = 0.14286)   (1-s)/|centroid|^2 = 14.585
+  n=6 t=1e-03  (1-s)/t^2 = 0.29762   |centroid|/t = 0.14286 (1/(n+1) = 0.14286)   (1-s)/|centroid|^2 = 14.584
+    predicted (n-1)^2/(2n(n+1)) = 0.29762
+  n=7 t=1e-01  (1-s)/t^2 = 0.32110   |centroid|/t = 0.12495 (1/(n+1) = 0.12500)   (1-s)/|centroid|^2 = 20.568
+  n=7 t=1e-02  (1-s)/t^2 = 0.32143   |centroid|/t = 0.12500 (1/(n+1) = 0.12500)   (1-s)/|centroid|^2 = 20.571
+  n=7 t=1e-03  (1-s)/t^2 = 0.32143   |centroid|/t = 0.12500 (1/(n+1) = 0.12500)   (1-s)/|centroid|^2 = 20.571
+    predicted (n-1)^2/(2n(n+1)) = 0.32143
+  n=8 t=1e-01  (1-s)/t^2 = 0.33997   |centroid|/t = 0.11106 (1/(n+1) = 0.11111)   (1-s)/|centroid|^2 = 27.561
+  n=8 t=1e-02  (1-s)/t^2 = 0.34028   |centroid|/t = 0.11111 (1/(n+1) = 0.11111)   (1-s)/|centroid|^2 = 27.563
+  n=8 t=1e-03  (1-s)/t^2 = 0.34028   |centroid|/t = 0.11111 (1/(n+1) = 0.11111)   (1-s)/|centroid|^2 = 27.563
+    predicted (n-1)^2/(2n(n+1)) = 0.34028
