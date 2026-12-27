@@ -1,5 +1,7 @@
 # Explicit stability for the faces of a simplex inscribed in a sphere
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24708115](https://doi.org/10.5281/zenodo.24708115) (all versions).
 
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
